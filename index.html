@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside Sales 상담 스킬 — 전환율 높이기 | 교육 대시보드</title>
+<meta name="description" content="아이샵케어 Inside Sales 상담 스킬 교육 자료 — 노션·슬랙 자료 기반 커리큘럼, 롤플레이, 자료 허브">
+<style>
+  :root{
+    --navy:#0B1B3F; --navy2:#13265C; --blue:#2F6BFF; --mint:#00C4A7;
+    --coral:#FF6B5C; --gold:#FFC24B; --ink:#16233B; --slate:#5B6472;
+    --cloud:#F1F5FC; --cloud2:#E6EDF9; --line:#E1E8F5; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI','Malgun Gothic',system-ui,-apple-system,sans-serif;color:var(--ink);background:#F7F9FD;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1B3A82 100%);color:#fff;padding:56px 24px 44px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(47,107,255,.28)}
+  .hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+  .hero .kicker{color:var(--mint);font-weight:700;letter-spacing:3px;font-size:13px}
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:12px 0 14px;font-weight:800}
+  .hero .sub{color:#C7D2E6;font-size:clamp(15px,2vw,18px);max-width:760px}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 20px;min-width:150px;flex:1}
+  .stat .n{font-size:30px;font-weight:800}
+  .stat .l{font-size:12.5px;color:#B8C6E0;margin-top:2px}
+  .stat.mint .n{color:var(--mint)} .stat.blue .n{color:#7FA6FF} .stat.coral .n{color:var(--coral)} .stat.gold .n{color:var(--gold)}
+
+  /* Layout */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .layout{display:grid;grid-template-columns:246px 1fr;gap:28px;margin:28px auto 60px}
+  nav.side{position:sticky;top:16px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;max-height:calc(100vh - 32px);overflow:auto}
+  nav.side .grp{font-size:11px;font-weight:700;color:var(--slate);letter-spacing:1.5px;padding:12px 12px 6px}
+  nav.side button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:9px 12px;border-radius:9px;cursor:pointer;font-size:14px}
+  nav.side button:hover{background:var(--cloud)}
+  nav.side button.active{background:var(--navy);color:#fff;font-weight:600}
+
+  main{min-width:0}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 1px 2px rgba(16,35,80,.04)}
+  .modtag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase}
+  h2.mt{font-size:26px;font-weight:800;margin:6px 0 4px}
+  .lead{color:var(--slate);font-size:15.5px;margin-bottom:18px}
+  h3{font-size:17px;margin:22px 0 8px;font-weight:700}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 2px;padding-left:20px}
+  li{margin:6px 0}
+  .callout{border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14.5px}
+  .callout.blue{background:#EAF0FF;border-left:4px solid var(--blue)}
+  .callout.mint{background:#E7FBF5;border-left:4px solid var(--mint)}
+  .callout.gold{background:#FFF6E4;border-left:4px solid var(--gold)}
+  .callout.coral{background:#FFEDEA;border-left:4px solid var(--coral)}
+  .quote{background:var(--cloud);border-radius:12px;padding:14px 18px;font-style:italic;color:var(--navy);margin:12px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tbody tr:nth-child(even){background:var(--cloud)}
+  .pill{display:inline-block;background:var(--cloud2);color:var(--navy);border-radius:20px;padding:3px 12px;font-size:12.5px;font-weight:600;margin:3px 4px 3px 0}
+
+  /* step chips */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .step{background:var(--navy);color:#fff;border-radius:14px;padding:16px;position:relative}
+  .step .no{width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .step h4{font-size:16px;margin-bottom:4px}
+  .step p{font-size:12.5px;color:#C7D2E6;margin:0}
+
+  /* roleplay cards */
+  .rp{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+  .rpcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;border-top:5px solid var(--blue)}
+  .rpcard h4{font-size:16px;margin-bottom:6px}
+  .rpcard p{font-size:13.5px;color:var(--slate);margin:0}
+
+  /* quiz */
+  details.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+  details.q summary{cursor:pointer;font-weight:600;list-style:none}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::before{content:"▸ ";color:var(--blue)}
+  details.q[open] summary::before{content:"▾ "}
+  details.q .ans{margin-top:8px;color:var(--mint);font-weight:600;font-size:14px}
+
+  /* resource hub */
+  .hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+  .res{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;transition:.15s}
+  .res:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(47,107,255,.12);text-decoration:none;transform:translateY(-2px)}
+  .res .ic{font-size:26px}
+  .res h4{margin:8px 0 4px;color:var(--ink)}
+  .res p{font-size:13px;color:var(--slate);margin:0}
+
+  footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--slate);font-size:13px;background:#fff}
+
+  @media(max-width:860px){
+    .layout{grid-template-columns:1fr}
+    nav.side{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px}
+    nav.side .grp{width:100%}
+    nav.side button{width:auto}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .rp{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">INSIDE SALES · 상담 스킬 교육</div>
+    <h1>팔지 않고, 사게 만든다</h1>
+    <p class="sub">찾아온 리드를 골든타임 안에 놓치지 않고, 고객 상황에 맞춰 가치화해 전환까지 연결하는 Inside Sales 상담 실전 가이드. 노션·슬랙 자료를 기반으로 만들었어요.</p>
+    <div class="stats">
+      <div class="stat mint"><div class="n">40%</div><div class="l">구매 전환율 달성 · 2026.06</div></div>
+      <div class="stat blue"><div class="n">85%</div><div class="l">D+1 상담완료율 목표</div></div>
+      <div class="stat coral"><div class="n">1~5분</div><div class="l">골든타임</div></div>
+      <div class="stat gold"><div class="n">5→24명</div><div class="l">팀 성장</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+  <nav class="side" id="nav">
+    <div class="grp">커리큘럼</div>
+    <button data-t="m1" class="active">1 · 인바운드 세일즈 관점</button>
+    <button data-t="m2">2 · 골든타임 (1~5분)</button>
+    <button data-t="m3">3 · 진단 체크리스트</button>
+    <button data-t="m4">4 · 4-STEP 상담구조 ★</button>
+    <button data-t="m5">5 · 현장 인사이트·반론</button>
+    <button data-t="m6">6 · 리드 재생산</button>
+    <button data-t="m7">7 · 상담 품질 가이드</button>
+    <button data-t="m8">8 · 현장 체크리스트</button>
+    <div class="grp">실습 · 자료</div>
+    <button data-t="quiz">이해도 퀴즈</button>
+    <button data-t="rp">롤플레이 실습</button>
+    <button data-t="hub">자료 다운로드·링크</button>
+  </nav>
+
+  <main>
+    <!-- M1 -->
+    <section class="panel show" id="m1"><div class="card">
+      <span class="modtag">Module 1 · 관점 전환</span>
+      <h2 class="mt">우리는 '인바운드 세일즈'다</h2>
+      <p class="lead">고객이 먼저 문의한다 → 구매 가능성은 높지만, 반응 속도·품질에 따라 전환이 크게 갈립니다.</p>
+      <table><thead><tr><th>구분</th><th>인바운드 (우리)</th><th>아웃바운드</th></tr></thead>
+      <tbody>
+        <tr><td>고객 니즈</td><td>상대적으로 명확</td><td>불명확</td></tr>
+        <tr><td>구매 가능성</td><td>높음</td><td>낮음</td></tr>
+        <tr><td>난이도</td><td>낮음 (속도·품질 경쟁)</td><td>높음 (발굴·설득)</td></tr>
+        <tr><td>세일즈 사이클</td><td>짧음</td><td>김</td></tr>
+      </tbody></table>
+      <p><strong>적용 포인트:</strong> 진단 질문으로 니즈 구체화 · SLA와 스크립트 표준화 · 클로징은 '다음 통화 시간 확정'</p>
+      <div class="callout blue">💡 핵심 전략: <strong>찾아온 고객을 절대로 놓치지 않는다.</strong></div>
+    </div></section>
+
+    <!-- M2 -->
+    <section class="panel" id="m2"><div class="card">
+      <span class="modtag">Module 2 · 골든타임</span>
+      <h2 class="mt">전환을 좌우하는 1~5분</h2>
+      <p class="lead"><strong>5분 이내 응답</strong> 시 전환 가능성 상승, <strong>1분 이내 응답</strong> 시 전환율 대폭 증가.</p>
+      <table><thead><tr><th>상황</th><th>목표</th><th>실행</th></tr></thead>
+      <tbody>
+        <tr><td>신규 리드 유입</td><td>10분 내 1차 시도</td><td>즉시 콜 · 부재면 명함+메시지+콜백 유도</td></tr>
+        <tr><td>부재</td><td>D+1 내 2차 시도</td><td>2차 콜 + '통화 가능 시간' 질문</td></tr>
+        <tr><td>연결됐으나 보류</td><td>D+3 내 재컨택</td><td>질문·비교 항목 기반 팔로업</td></tr>
+        <tr><td>약정/오픈 이슈</td><td>예정일 기준 리마인드</td><td>만료·오픈 시점에 맞춰 재제안</td></tr>
+      </tbody></table>
+      <div class="callout gold">⏱️ <strong>실무 규칙:</strong> 신규 유입 → 1분 내 1차 → 5분 내 2차 → 부재 시 '콜백 예약(시간 확정)' → 예약 시간 재컨택</div>
+      <h3>골든타임을 지키는 3가지 레벨</h3>
+      <ul>
+        <li><strong>전략적</strong> — 리드 세그먼트 분류(업종·상황·채널·기기), DB 유형별 응대 전략</li>
+        <li><strong>개인적</strong> — 시간대별 목표 설정, 컨택·완료·전환 분석(개인 리포트 루틴)</li>
+        <li><strong>관리적</strong> — 시간대별 컨택율 모니터링, 컨택 시도율(Attempt) 트래킹</li>
+      </ul>
+    </div></section>
+
+    <!-- M3 -->
+    <section class="panel" id="m3"><div class="card">
+      <span class="modtag">Module 3 · 콜 품질 = 고객 경험</span>
+      <h2 class="mt">상담 중 반드시 '진단'할 5가지</h2>
+      <ul>
+        <li><strong>고객 니즈·기대</strong> — 가장 불편·급한 것 / 무엇이 해결되면 좋은지</li>
+        <li><strong>의사결정자 여부</strong> — 결정권·결제권 / 점주 본인 여부</li>
+        <li><strong>업종·상황</strong> — 신규오픈 vs 운영중 · 피크타임 · 좌석 · 배달 비중</li>
+        <li><strong>환경·장비</strong> — PC/태블릿/노트북 · 프린트/영수증 · 키오스크</li>
+        <li><strong>계약·장애요인</strong> — 기존 약정 · 설치 일정 · 금액 · 직원 사용 난이도 · CS 우려</li>
+      </ul>
+      <div class="callout mint">🎯 질문은 정보를 '캐는' 것이 아니라, 맞춤 추천을 위한 <strong>진단</strong>입니다. 고객이 "상담 받길 잘했다"고 느끼게 만드는 구성이 핵심.</div>
+    </div></section>
+
+    <!-- M4 -->
+    <section class="panel" id="m4"><div class="card">
+      <span class="modtag">Module 4 · 핵심 프레임</span>
+      <h2 class="mt">'사게 하는' 상담 4-STEP</h2>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><h4>인사</h4><p>누가·무엇을·왜 10초 내 신뢰 형성</p></div>
+        <div class="step"><div class="no">2</div><h4>니즈파악</h4><p>첫 질문을 바꾼다 · 필수 4문항</p></div>
+        <div class="step"><div class="no">3</div><h4>가치화</h4><p>Benefit = Value + Pretext</p></div>
+        <div class="step"><div class="no">4</div><h4>클로징</h4><p>다음 통화 시간 '확정'</p></div>
+      </div>
+      <h3>STEP 1 · 인사 (신뢰 형성)</h3>
+      <div class="quote">"OOO 고객님, 안녕하세요. 토스 단말기 상담으로 연락드린 아이샵케어 OOO입니다. 맞춤 안내 위해 몇 가지 확인 후, 바로 추천드릴게요."</div>
+      <p>수식어 예시: <span class="pill">컨설턴트</span><span class="pill">담당자</span><span class="pill">플래너</span><span class="pill">매니저</span> — '전담' 뉘앙스가 신뢰·몰입을 높인다.</p>
+      <h3>STEP 2 · 니즈파악 (첫 질문을 바꾼다)</h3>
+      <div class="callout coral">❌ 금지 질문: "궁금하신 점 있으실까요?" (소모적)</div>
+      <p>✅ <strong>필수 4문항</strong></p>
+      <ul>
+        <li>① 업종이 어떻게 되세요?</li>
+        <li>② 신규 매장이세요, 운영 중이세요? (신규→오픈예정일 선질문 / 운영중→변경 사유)</li>
+        <li>③ PC·태블릿·노트북이 있으세요?</li>
+        <li>④ 종이 영수증이 필요하세요?</li>
+      </ul>
+      <p>공감은 짧게 한 번: <em>"오픈 준비 중이면 바쁘시죠. 핵심만 빠르게 정리해 추천드릴게요."</em></p>
+      <h3>STEP 3 · 가치화 (사야 할 명분 제공)</h3>
+      <div class="callout blue"><strong>Benefit = Value</strong>(실질 편익: 운영·시간·실수·CS 감소) <strong>+ Pretext</strong>(명분: 왜 합리적인지 고객이 설명할 수 있게)</div>
+      <div class="quote">"영수증이 필요한 음식점이시면, 기본 구성보다 프린트 가능한 구성이 운영에 안전합니다. 3년 기준 월 OOO원으로 오픈 초기 시행착오·재설치 리스크를 줄이는 선택이에요. 이 옵션으로 진행해보시겠어요?"</div>
+      <p>아이샵케어를 선택할 4가지 명분: 업종·상황 기반 맞춤 구성(설치점유율 90%대 대리점) · 3년 약정 시 AS 무상·연 3회 방문점검 · CS 리스크 사전 안내·심야 고객센터(토스플레이스 자회사) · '총 운영비·리스크' 관점의 비교 기준.</p>
+      <h3>STEP 4 · 클로징</h3>
+      <p>목표는 '구매 확정'이 아니라 <strong>'다음 통화 시간 확정'</strong>.</p>
+      <div class="quote">"오늘·내일 중 편하신 시간 10분만 잡아주시면, 질문 정리해서 다음 통화 때 빠르게 마무리 도와드릴게요. 몇 시가 편하세요?"</div>
+      <p>먼 미래 예약은 온도감이 떨어집니다 → <strong>D+3 이내 재컨택</strong>을 목표로.</p>
+    </div></section>
+
+    <!-- M5 -->
+    <section class="panel" id="m5"><div class="card">
+      <span class="modtag">Module 5 · 현장 인사이트 (슬랙)</span>
+      <h2 class="mt">온도 조절 · 반론 대응</h2>
+      <h3>온도 조절 &amp; 컨택 주기 (전환율 70~80% 상담원 공통)</h3>
+      <ul>
+        <li><strong>온도를 '낮춘다'</strong> — 구매 허들을 고객에게 먼저 제시해, 스스로 고민하고 선택했다는 '감정적 확신'을 만든다 → "고민해볼게요"를 원천 차단.</li>
+        <li><strong>'전남친 모드' 컨택 주기</strong> — 부재는 6~7차까지 / 통화 경험 나쁘지 않던 고객은 명확한 거절 전까지 / 이탈 우려 고객은 '매일매일' / 단순 고민 고객은 1~2주 뒤 재컨택.</li>
+      </ul>
+      <div class="quote">"내 상담에 확신을 갖는다. 확신 없는 건 고객이 먼저 안다 — 영업은 기세다."</div>
+      <h3>반론 대응 플레이북</h3>
+      <ul>
+        <li><strong>"무료(0원)라니 뭔가 있는 거 아니에요?"</strong> → 수익 구조를 정면으로 설명. 기기 확대 프로모션이며 추후 별도 비용·수수료 변동 없음을 확신 있게 안내.</li>
+        <li><strong>"타사(네이버·페이앤포스)와 비교 중"</strong> → 고민 포인트를 먼저 확인 → 출시 초기 검증 안 된 기기의 결제 오류 리스크를 진중하게 짚고, 토스의 검증된 안정성·신속 AS로 온도 상승.</li>
+        <li><strong>"가격·조건이 중요 / 3억 넘어요"</strong> → 기존 단말기 비용 파악 후 비교(예: 나이스 8,000원 vs 토스 5,500원). 매출 대비 합리성으로 부드럽게 받아치기.</li>
+        <li><strong>"설치는 누가 도와주나요?"</strong> → 방문설치 여부는 초반에 단호하게 확답(멘트 번복 금지). 원격팀·고객센터 지원으로 허들 낮추기.</li>
+      </ul>
+      <div class="callout coral">⚠️ <strong>유의:</strong> 연매출 3억 이상 대형가맹점은 여신전문금융업법상 할인 판매(단말기·포스·페이백 등) 불가 → 위반 시 아이샵케어 업무정지·등록취소 제재.</div>
+      <h3>통했던 클로징 순간 (콜 회고)</h3>
+      <ul>
+        <li><strong>네이버 커넥트 방어 성공</strong> — 출시 초기 리스크(FUD) + 검증된 안정성 대비로 방어 → 판매 완료</li>
+        <li><strong>니즈 전환 업셀링</strong> — "종이 영수증 필요"로 바뀌자 '유선 프린터 추가 시 용지 무료'로 프린터 패키지까지 묶음</li>
+        <li><strong>침묵 대신 혜택 리마인드</strong> — "잠시만요" 대신 "지금 오픈날 바로 결제되게 본사 시스템에 등록해 드리고 있어요"로 대화 유지</li>
+        <li><strong>타이트한 타임라인 제시</strong> — "오늘·내일 중 무조건 접수"로 접수 액션 유도</li>
+      </ul>
+      <div class="callout mint">포지셔닝: 정보 전달자가 아니라 <strong>'문제 해결자'</strong> — 고객의 '?'를 '!'로 바꾼다.</div>
+    </div></section>
+
+    <!-- M6 -->
+    <section class="panel" id="m6"><div class="card">
+      <span class="modtag">Module 6 · 리드 재생산</span>
+      <h2 class="mt">놓친 리드는 미래 고객이다</h2>
+      <p class="lead">리드는 '그냥 생기는 것'이 아니라 <strong>비용이 들어온 자산</strong> — 지금이 아니어도 '다음 구매'를 만듭니다.</p>
+      <ul>
+        <li>부재·보류 → '콜백 예약'으로 전환 (시간 확정)</li>
+        <li>비교중 → 24~48h 후 2차 컨택 (질문 수집 기반)</li>
+        <li>약정·시기 이슈 → 만료·오픈 예정일 기준 OB 리마인드 예약(필수)</li>
+      </ul>
+    </div></section>
+
+    <!-- M7 -->
+    <section class="panel" id="m7"><div class="card">
+      <span class="modtag">Module 7 · 상담 품질</span>
+      <h2 class="mt">말투·문장 가이드</h2>
+      <ul>
+        <li>완전한 문장으로 말하기 (일상어 "요고 그러면은…" 최소화)</li>
+        <li>친근함은 요조체가 아니라 경청·공감·반응으로</li>
+        <li>"제가 정리해드릴게요 / 핵심만 추천드릴게요 / 선택지 2개로 좁혀드릴게요"로 대화를 리드</li>
+      </ul>
+      <div class="callout blue">친근함 ≠ 반말체. 프로다운 문장이 신뢰를 만든다.</div>
+    </div></section>
+
+    <!-- M8 -->
+    <section class="panel" id="m8"><div class="card">
+      <span class="modtag">Module 8 · 현장 체크리스트</span>
+      <h2 class="mt">오늘부터 지킬 5가지</h2>
+      <ul>
+        <li>✅ 신규 리드 D+1 내 1차 · D+2 내 2차 시도 규칙 수립</li>
+        <li>✅ '콜백 예약(시간 확정)'을 표준 프로세스로 정의</li>
+        <li>✅ 필수 4문항 + 공감 1문장 + 추천 템플릿 스크립트 정립</li>
+        <li>✅ 문자로 명함 인지 후 '다음 통화 시간' 확보</li>
+        <li>✅ 리드 재생산 루틴 (24~48h · 약정만료·오픈일 리마인드)</li>
+      </ul>
+      <div class="callout gold">📌 <strong>한 줄 요약:</strong> Inside Sales 성공의 키 = (1) 골든타임 응답 (2) 고객 상황 기반 맞춤 추천 (3) 다음 행동(재통화 시간) 확정</div>
+    </div></section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="quiz"><div class="card">
+      <span class="modtag">이해도 확인 · QUIZ</span>
+      <h2 class="mt">5문제로 점검하기</h2>
+      <p class="lead">각 문제를 먼저 생각해본 뒤 펼쳐서 정답을 확인하세요.</p>
+      <details class="q"><summary>Q1. 신규 리드가 유입되면 몇 분 이내 1차 컨택이 원칙인가? <em>(힌트: 골든타임)</em></summary><div class="ans">신규 유입 10분 내 (실무규칙: 1분 내 1차 · 5분 내 2차)</div></details>
+      <details class="q"><summary>Q2. 니즈파악 STEP의 '필수 4문항'을 모두 말해보세요.</summary><div class="ans">①업종 ②신규·운영중(신규→오픈예정일 / 운영중→변경사유) ③PC·태블릿·노트북 ④종이 영수증</div></details>
+      <details class="q"><summary>Q3. 'Benefit = Value + ( ? )' 빈칸에 들어갈 개념은?</summary><div class="ans">Pretext(명분)</div></details>
+      <details class="q"><summary>Q4. 클로징 STEP의 진짜 목표는 무엇인가?</summary><div class="ans">다음 통화 시간 확정</div></details>
+      <details class="q"><summary>Q5. 0원(무료)을 의심하는 고객에게 취할 태도는?</summary><div class="ans">수익 구조를 정면으로 설명해 신뢰 구축 (회피 X)</div></details>
+    </div></section>
+
+    <!-- ROLEPLAY -->
+    <section class="panel" id="rp"><div class="card">
+      <span class="modtag">실습 · ROLE PLAY (15분)</span>
+      <h2 class="mt">2인 1조 상담 롤플레이</h2>
+      <p class="lead">'상담원 ↔ 고객' 역할을 정하고 5분씩 진행 → 고객 역은 카드 1장을 뽑는다 → 상담원은 4-STEP 순서대로 → 관찰자는 체크리스트로 피드백 후 역할 교대.</p>
+      <div class="rp">
+        <div class="rpcard" style="border-top-color:var(--mint)"><h4>A. 신규 카페 오픈</h4><p>오픈 예정일 임박, 영수증 프린터 필요, 가격 민감</p></div>
+        <div class="rpcard" style="border-top-color:var(--gold)"><h4>B. 운영중 음식점</h4><p>기존 단말기 약정 남음, '상의해볼게요'로 회피</p></div>
+        <div class="rpcard" style="border-top-color:var(--blue)"><h4>C. 타사 비교 고객</h4><p>네이버 커넥트와 비교 중, 안정성 의심</p></div>
+        <div class="rpcard" style="border-top-color:var(--coral)"><h4>D. 0원 의심 고객</h4><p>"무료면 뭔가 있는 거 아니냐" 불신</p></div>
+      </div>
+      <div class="callout blue" style="margin-top:18px"><strong>평가 포인트:</strong> 4문항 진단 완료 / 명분 제시 / 다음 통화 시간 확정 여부</div>
+    </div></section>
+
+    <!-- HUB -->
+    <section class="panel" id="hub"><div class="card">
+      <span class="modtag">자료 다운로드 · 링크</span>
+      <h2 class="mt">교육 자료 허브</h2>
+      <p class="lead">발표용 슬라이드와 상시 참고용 노션 페이지를 한곳에 모았어요.</p>
+      <div class="hub">
+        <a class="res" href="assets/InsideSales_상담스킬_교육.pptx" download>
+          <div class="ic">📊</div><h4>교육 슬라이드 (PPTX)</h4><p>18장 발표용 덱 다운로드</p>
+        </a>
+        <a class="res" href="https://app.notion.com/p/39c2a7ea0c8881f1b714e6b760100eba" target="_blank" rel="noopener">
+          <div class="ic">📄</div><h4>노션 교육 페이지</h4><p>사내 노션 · 상시 참고·자습용 (워크스페이스 권한 필요)</p>
+        </a>
+        <a class="res" href="#" onclick="showPanel('m4');return false;">
+          <div class="ic">🎯</div><h4>4-STEP 상담 스크립트</h4><p>바로 쓰는 멘트 템플릿 보기</p>
+        </a>
+        <a class="res" href="#" onclick="showPanel('rp');return false;">
+          <div class="ic">🎭</div><h4>롤플레이 시나리오</h4><p>실습 카드 A~D</p>
+        </a>
+      </div>
+      <p style="margin-top:18px;font-size:13px;color:var(--slate)">출처: 노션 「Inside Sales 성공률 높이기」, 「세일즈 프로세스」 · 슬랙 #ishopcare_교육_insidesales 콜 회고/인사이트</p>
+    </div></section>
+  </main>
+</div>
+</div>
+
+<footer>
+  아이샵케어 Inside Sales · 상담 스킬 교육 대시보드 · 노션 &amp; 슬랙 자료 기반<br>
+  “팔지 않고 사게 한다 — 찾아온 고객을 절대 놓치지 않는다.”
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  function showPanel(id){
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('show', p.id===id)});
+    nav.querySelectorAll('button').forEach(function(b){b.classList.toggle('active', b.dataset.t===id)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  nav.addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    showPanel(btn.dataset.t);
+  });
+</script>
+</body>
+</html>
