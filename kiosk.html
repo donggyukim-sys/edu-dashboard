@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>키오스크 고객 상담 — 신규 입사자 온보딩 | 교육 대시보드</title>
+<meta name="description" content="아이샵케어 키오스크 고객 상담 교육 — 노션·슬랙 자료 기반. 제품 기본·상담 4-STEP·오안내 방지·롤플레이">
+<style>
+  :root{
+    --navy:#0B1B3F; --navy2:#13265C; --blue:#2F6BFF; --mint:#00C4A7;
+    --coral:#FF6B5C; --gold:#FFC24B; --ink:#16233B; --slate:#5B6472;
+    --cloud:#F1F5FC; --cloud2:#E6EDF9; --line:#E1E8F5; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI','Malgun Gothic',system-ui,-apple-system,sans-serif;color:var(--ink);background:#F7F9FD;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Course switcher */
+  .switch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .switch a,.switch span{font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2)}
+  .switch a{color:#C7D2E6;background:rgba(255,255,255,.04)}
+  .switch a:hover{background:rgba(255,255,255,.12);text-decoration:none;color:#fff}
+  .switch span{color:var(--navy);background:var(--mint);border-color:var(--mint)}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1B3A82 100%);color:#fff;padding:44px 24px 44px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(47,107,255,.28)}
+  .hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+  .hero .kicker{color:var(--mint);font-weight:700;letter-spacing:3px;font-size:13px}
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:12px 0 14px;font-weight:800}
+  .hero .sub{color:#C7D2E6;font-size:clamp(15px,2vw,18px);max-width:760px}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 20px;min-width:150px;flex:1}
+  .stat .n{font-size:30px;font-weight:800}
+  .stat .l{font-size:12.5px;color:#B8C6E0;margin-top:2px}
+  .stat.mint .n{color:var(--mint)} .stat.blue .n{color:#7FA6FF} .stat.coral .n{color:var(--coral)} .stat.gold .n{color:var(--gold)}
+
+  /* Layout */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .layout{display:grid;grid-template-columns:246px 1fr;gap:28px;margin:28px auto 60px}
+  nav.side{position:sticky;top:16px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;max-height:calc(100vh - 32px);overflow:auto}
+  nav.side .grp{font-size:11px;font-weight:700;color:var(--slate);letter-spacing:1.5px;padding:12px 12px 6px}
+  nav.side button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:9px 12px;border-radius:9px;cursor:pointer;font-size:14px}
+  nav.side button:hover{background:var(--cloud)}
+  nav.side button.active{background:var(--navy);color:#fff;font-weight:600}
+  nav.side a.xlink{display:block;padding:9px 12px;border-radius:9px;font-size:14px;color:var(--ink)}
+  nav.side a.xlink:hover{background:var(--cloud);text-decoration:none}
+
+  main{min-width:0}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 1px 2px rgba(16,35,80,.04)}
+  .modtag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase}
+  h2.mt{font-size:26px;font-weight:800;margin:6px 0 4px}
+  .lead{color:var(--slate);font-size:15.5px;margin-bottom:18px}
+  h3{font-size:17px;margin:22px 0 8px;font-weight:700}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 2px;padding-left:20px}
+  li{margin:6px 0}
+  .callout{border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14.5px}
+  .callout.blue{background:#EAF0FF;border-left:4px solid var(--blue)}
+  .callout.mint{background:#E7FBF5;border-left:4px solid var(--mint)}
+  .callout.gold{background:#FFF6E4;border-left:4px solid var(--gold)}
+  .callout.coral{background:#FFEDEA;border-left:4px solid var(--coral)}
+  .quote{background:var(--cloud);border-radius:12px;padding:14px 18px;font-style:italic;color:var(--navy);margin:12px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tbody tr:nth-child(even){background:var(--cloud)}
+  .pill{display:inline-block;background:var(--cloud2);color:var(--navy);border-radius:20px;padding:3px 12px;font-size:12.5px;font-weight:600;margin:3px 4px 3px 0}
+
+  /* step chips */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .step{background:var(--navy);color:#fff;border-radius:14px;padding:16px;position:relative}
+  .step .no{width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .step h4{font-size:16px;margin-bottom:4px}
+  .step p{font-size:12.5px;color:#C7D2E6;margin:0}
+
+  /* two-col */
+  .two{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
+
+  /* roleplay cards */
+  .rp{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+  .rpcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;border-top:5px solid var(--blue)}
+  .rpcard h4{font-size:16px;margin-bottom:6px}
+  .rpcard p{font-size:13.5px;color:var(--slate);margin:0}
+
+  /* quiz */
+  details.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+  details.q summary{cursor:pointer;font-weight:600;list-style:none}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::before{content:"▸ ";color:var(--blue)}
+  details.q[open] summary::before{content:"▾ "}
+  details.q .ans{margin-top:8px;color:var(--mint);font-weight:600;font-size:14px}
+
+  /* resource hub */
+  .hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+  .res{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;transition:.15s}
+  .res:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(47,107,255,.12);text-decoration:none;transform:translateY(-2px)}
+  .res .ic{font-size:26px}
+  .res h4{margin:8px 0 4px;color:var(--ink)}
+  .res p{font-size:13px;color:var(--slate);margin:0}
+
+  footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--slate);font-size:13px;background:#fff}
+
+  @media(max-width:860px){
+    .layout{grid-template-columns:1fr}
+    nav.side{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px}
+    nav.side .grp{width:100%}
+    nav.side button{width:auto}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .rp{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="switch">
+      <a href="index.html">← 전체 교육 목록</a>
+      <span>키오스크 고객 상담 (현재)</span>
+      <a href="inside-sales.html">Inside Sales 상담 스킬 →</a>
+    </div>
+    <div class="kicker">키오스크 고객 상담 · 신규 입사자 교육</div>
+    <h1>정확히 진단하고, 정확히 안내한다</h1>
+    <p class="sub">키오스크 제품 기본부터 상담 4-STEP, 그리고 오안내 방지까지 — 첫 상담을 혼자 해낼 수 있게 만드는 실전 가이드. 노션·슬랙 사내 자료를 기반으로 만들었어요.</p>
+    <div class="stats">
+      <div class="stat mint"><div class="n">40%</div><div class="l">구매 전환율 · 2026.06</div></div>
+      <div class="stat blue"><div class="n">1~5분</div><div class="l">골든타임</div></div>
+      <div class="stat coral"><div class="n">Win10</div><div class="l">유일 호환 OS</div></div>
+      <div class="stat gold"><div class="n">4 VAN</div><div class="l">지원 밴사 (KPN·스마트로 X)</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+  <nav class="side" id="nav">
+    <div class="grp">커리큘럼</div>
+    <button data-t="m1" class="active">1 · 키오스크 기본</button>
+    <button data-t="m2">2 · 두 유형의 고객</button>
+    <button data-t="m3">3 · 진단 체크리스트</button>
+    <button data-t="m4">4 · 4-STEP 상담구조 ★</button>
+    <button data-t="m5">5 · 실전 대화 흐름</button>
+    <button data-t="m6">6 · 반론 대응</button>
+    <button data-t="m7">7 · 오안내·강성 VOC ⚠️</button>
+    <button data-t="m8">8 · 상담 후 처리</button>
+    <div class="grp">실습 · 자료</div>
+    <button data-t="quiz">이해도 퀴즈</button>
+    <button data-t="rp">롤플레이 실습</button>
+    <button data-t="hub">자료 다운로드·링크</button>
+    <div class="grp">다른 교육 과정</div>
+    <a class="xlink" href="index.html">← 전체 교육 목록</a>
+    <a class="xlink" href="inside-sales.html">→ Inside Sales 상담 스킬</a>
+  </nav>
+
+  <main>
+    <!-- M1 -->
+    <section class="panel show" id="m1"><div class="card">
+      <span class="modtag">Module 1 · 제품 기본</span>
+      <h2 class="mt">상담 전에 반드시 아는 키오스크 기본</h2>
+      <p class="lead">키오스크는 '빨리 파는 것'보다 '정확히 진단하고 정확히 안내'가 핵심입니다. 그 출발점이 제품 기본 지식이에요.</p>
+      <table><thead><tr><th>항목</th><th>핵심</th></tr></thead>
+      <tbody>
+        <tr><td><strong>유형</strong></td><td>탁상형 · 스탠드형 · 대형 / 프론트 단말기는 무료 대여 / 미러링 형태도 있음</td></tr>
+        <tr><td><strong>호환성 (가장 중요)</strong></td><td>윈도우 10만 가능. Android · 타이젠 · Windows 7 <strong>모두 불가</strong> → 운영중 매장은 OS 먼저 확인</td></tr>
+        <tr><td><strong>지원 VAN</strong></td><td>다우데이터 · KOVAN · KIS · KS-NET (+NICE · SECTANINE) / <strong>KPN · 스마트로 미지원</strong> → 대형 키오스크 희망 시 단말기 전체 교체</td></tr>
+        <tr><td><strong>필수 구성</strong></td><td>토스 POS + 프론트 + 프린터(주문서 출력용) / 랜선(유선 권장)·전원 사전 확인 / 15평↑ 매장은 설치 의무 대상 가능</td></tr>
+      </tbody></table>
+      <div class="callout mint">🧭 <strong>우리 역할 경계:</strong> 운영중 고객엔 리더기(멀티패드)만 판매하는 케이스가 있고, 키오스크 자체 문제는 제조사/토스플레이스 영역입니다.</div>
+    </div></section>
+
+    <!-- M2 -->
+    <section class="panel" id="m2"><div class="card">
+      <span class="modtag">Module 2 · 고객 유형</span>
+      <h2 class="mt">두 유형의 고객 — 첫 질문이 다르다</h2>
+      <div class="two">
+        <div class="callout mint" style="margin:0">
+          <strong>🆕 신규 오픈</strong>
+          <ul>
+            <li>첫 질문: 오픈 예정일 → "가오픈 있으세요?"</li>
+            <li>확인: 사업자 · 랜선 · 전원 환경</li>
+            <li>리스크: 인테리어 · 일정 지연</li>
+            <li>팁: 2개월 남아도 '가오픈'으로 체감 진행일을 앞당김</li>
+          </ul>
+        </div>
+        <div class="callout blue" style="margin:0">
+          <strong>🔧 운영 중</strong>
+          <ul>
+            <li>첫 질문: 변경 · 추가 사유</li>
+            <li>확인: 기존 VAN사 · 키오스크 HW 기종 · OS</li>
+            <li>리스크: 호환 불가 → 멀티패드/단말기 교체비용 이탈</li>
+            <li>리더기(멀티패드)만 판매 케이스 존재</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout gold">공통 원칙: 호환·환경(OS·VAN·랜선·전원)을 <strong>니즈파악 단계에서 먼저 확정</strong>한다. 여기서 막히면 뒤가 다 흔들린다.</div>
+    </div></section>
+
+    <!-- M3 -->
+    <section class="panel" id="m3"><div class="card">
+      <span class="modtag">Module 3 · 상담 전 진단</span>
+      <h2 class="mt">상담 중 반드시 '진단'할 5가지</h2>
+      <ul>
+        <li><strong>고객 니즈·기대</strong> — 인건비↓ / 객단가↑ / 대기↓ 중 무엇이 급한지</li>
+        <li><strong>의사결정자 여부</strong> — 결정권·결제권 / 점주 본인 여부</li>
+        <li><strong>업종·상황</strong> — 신규 vs 운영중 · 좌석 · 배달 비중 · 평수(15평↑)</li>
+        <li><strong>환경·장비 (핵심)</strong> — OS(Win10?) · 기존 VAN · 키오스크 기종 · 랜선/전원</li>
+        <li><strong>계약·장애요인</strong> — 기존 약정 · 설치 일정 · 직원 사용 난이도 · CS 우려</li>
+      </ul>
+      <div class="callout mint">🎯 질문은 정보를 '캐는' 게 아니라, 맞춤 추천을 위한 <strong>진단</strong>입니다. 특히 4번(환경·장비)에서 막히면 오안내·이탈로 직결됩니다.</div>
+    </div></section>
+
+    <!-- M4 -->
+    <section class="panel" id="m4"><div class="card">
+      <span class="modtag">Module 4 · 핵심 프레임</span>
+      <h2 class="mt">'사게 하는' 상담 4-STEP</h2>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><h4>인사</h4><p>누가·무엇·왜 10초 내 신뢰</p></div>
+        <div class="step"><div class="no">2</div><h4>니즈파악</h4><p>첫 질문을 바꾼다 · 필수 4문항</p></div>
+        <div class="step"><div class="no">3</div><h4>가치화</h4><p>Value + Pretext</p></div>
+        <div class="step"><div class="no">4</div><h4>클로징</h4><p>다음 통화·방문 '확정'</p></div>
+      </div>
+      <h3>STEP 1 · 인사 (신뢰 형성)</h3>
+      <div class="quote">"OOO 사장님, 안녕하세요. 토스 키오스크 상담 담당 아이샵케어 OOO입니다. 매장에 딱 맞게 몇 가지만 확인하고 바로 추천드릴게요."</div>
+      <p>수식어 예시: <span class="pill">컨설턴트</span><span class="pill">담당자</span><span class="pill">플래너</span><span class="pill">매니저</span></p>
+      <h3>STEP 2 · 니즈파악 (첫 질문을 바꾼다)</h3>
+      <div class="callout coral">❌ 금지 질문: "궁금하신 점 있으세요?" (소모적)</div>
+      <p>✅ <strong>키오스크 필수 4문항</strong></p>
+      <ul>
+        <li>① 업종이 어떻게 되세요?</li>
+        <li>② 신규 매장이세요, 운영 중이세요?</li>
+        <li>③ 지금 쓰는 기기·OS·VAN사가 있으세요?</li>
+        <li>④ 좌석/배달/영수증은 어떻게 쓰세요?</li>
+      </ul>
+      <p>공감은 짧게 한 번: <em>"오픈 준비로 바쁘시죠. 핵심만 빠르게 정리해 드릴게요."</em></p>
+      <h3>STEP 3 · 가치화 (사야 할 명분 제공)</h3>
+      <div class="callout blue"><strong>Benefit = Value</strong>(인건비↓·객단가↑·주문실수↓) <strong>+ Pretext</strong>(명분: 왜 합리적인지 고객이 설명할 수 있게)</div>
+      <p>실제 통한 멘트 (욜로떡볶이 녹취):</p>
+      <div class="quote">"키오스크 기능도 기본 포함이라, 메뉴만 설정하면 고객 셀프결제·사장님 직접결제 자유 전환돼요."<br>"환갑 넘으신 사장님들도 잘 쓰세요. 사용법이 정말 쉽습니다."<br>"전원만 켜면 되는 수준이라, 영상통화로 5~10분이면 세팅 끝나요."</div>
+      <p>아이샵케어를 선택할 명분: 업종·상황 기반 맞춤 구성(설치점유율 90%대) · 3년 약정 시 AS 무상·연 3회 방문점검 · 카톡·전화·주말까지 열린 고객센터(토스플레이스 자회사) · '총 운영비·리스크' 관점의 비교.</p>
+      <h3>STEP 4 · 클로징</h3>
+      <p>목표는 '구매 확정'이 아니라 <strong>'다음 통화·방문 시간 확정'</strong>.</p>
+      <div class="quote">"수요일 오후, 목요일 오전 중에 10분만 잡아주시면, 매장에 맞게 정리해서 다음 통화 때 빠르게 마무리 도와드릴게요. 몇 시가 편하세요?"</div>
+      <p>먼 미래 예약은 온도감이 떨어집니다 → <strong>D+3 이내 재컨택</strong>을 목표로.</p>
+    </div></section>
+
+    <!-- M5 -->
+    <section class="panel" id="m5"><div class="card">
+      <span class="modtag">Module 5 · 실전 대화 흐름</span>
+      <h2 class="mt">현장은 이렇게 흘러간다</h2>
+      <div class="two">
+        <div>
+          <h3 style="margin-top:0">① 키오스크 추가 문의 (동석 상담)</h3>
+          <ul>
+            <li>기상담 고객이 "키오스크까지 하고 싶어요"</li>
+            <li>"대형 말고 스탠드도 있나요?" → 탁상형·스탠드형 안내</li>
+            <li>"프론트 단말기 필요해요" → 무료 대여 안내</li>
+            <li>"사업자 언제 나와요?" → 2주 뒤 → 기계 먼저 접수</li>
+            <li>주문 접수 후 카톡 확인까지</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-top:0">② 어르신 걱정 응대 (욜로떡볶이)</h3>
+          <ul>
+            <li>고객: "엄마가 혼자 하기 힘들까 봐요."</li>
+            <li>→ "환갑 넘으신 사장님들도 잘 쓰세요."</li>
+            <li>고객: "직접 설치 힘들까 봐서…"</li>
+            <li>→ "전원만 켜면 돼요. 영상통화로 5~10분."</li>
+            <li>→ "고객센터가 카톡·전화·주말까지 열려 있어요."</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout mint">포지셔닝: 정보 전달자가 아니라 <strong>'문제 해결자'</strong> — 고객의 '?'를 '!'로 바꾼다.</div>
+    </div></section>
+
+    <!-- M6 -->
+    <section class="panel" id="m6"><div class="card">
+      <span class="modtag">Module 6 · 반론 대응 플레이북</span>
+      <h2 class="mt">키오스크에서 자주 나오는 반론</h2>
+      <table><thead><tr><th>고객 반론</th><th>대응</th></tr></thead>
+      <tbody>
+        <tr><td>"어르신·직원 혼자 쓰기 어렵지 않나요?"</td><td>큰 글씨·단순 버튼, 환갑 넘은 사장님도 사용. 영상통화 5~10분 세팅 지원으로 허들 제거</td></tr>
+        <tr><td>"구매해서 프린터 연결하면 되잖아요?"</td><td>구매 시 렌탈 혜택 미적용 안내 후, 원하는 구성을 정리해 최초상담자에게 인계</td></tr>
+        <tr><td>"중고/타사 키오스크에 연동되나요?"</td><td>즉답 금지. "연동 가능 모델 확인 후 문자로 안내드릴게요." 모르면 확인 먼저</td></tr>
+        <tr><td>"결제단말기는 딴거 쓰고 키오스크만?"</td><td>결제단말기는 토스 프론트로 사용해야 함을 강단있게 안내</td></tr>
+        <tr><td>"무료라니 뭔가 있는 거 아니에요?"</td><td>수익 구조를 정면으로 설명. 기기 확대 프로모션·재고 확보 명분으로 신뢰 형성</td></tr>
+      </tbody></table>
+    </div></section>
+
+    <!-- M7 -->
+    <section class="panel" id="m7"><div class="card">
+      <span class="modtag">Module 7 · 리스크 관리</span>
+      <h2 class="mt">⚠️ 오안내 방지 &amp; 강성 VOC</h2>
+      <p class="lead">가장 비싼 실수는 '아는 척'입니다 — 모르면 "확인 후 안내".</p>
+      <div class="callout coral">🚫 <strong>오안내가 최대 리스크.</strong> 대형 키오스크 "테이블·좌석 지정 된다"고 잘못 안내한 사례(남딘쌀국수) → 실제로는 테이블 지정 불가 → <strong>무상반품 + 방문설치비 면제</strong>까지 발생. 기능은 단정하지 말고 <strong>"확인 후 안내"</strong>가 원칙.</div>
+      <div class="callout gold">🔥 <strong>강성 VOC.</strong> 기기 불량 + "일 30만원 보상" 요구 사례 → 규정상 렌탈 제품이므로 <strong>대체품 출고</strong>로 응대. 답변 지연은 반복 인입·온도 상승을 부르니 금지. <strong>즉시 응대 · 규정 기반 안내 · 상급자 공유.</strong></div>
+      <p style="font-size:13px;color:var(--slate)">출처: 슬랙 #ishopcare_민원공유 (남딘쌀국수 오안내 / 일30만원 보상요구 / 답변지연 민원)</p>
+    </div></section>
+
+    <!-- M8 -->
+    <section class="panel" id="m8"><div class="card">
+      <span class="modtag">Module 8 · 상담 후 처리</span>
+      <h2 class="mt">VAN 변경 케이스 처리 순서</h2>
+      <ol style="padding-left:22px">
+        <li><strong>VAN사 확인</strong> — 프론트/CAT 밴사 확인 → NICE·KIS·SECTANINE로 출고</li>
+        <li><strong>유실적 조회</strong> — 지원 안 되는 VAN이면 변경 필요</li>
+        <li><strong>서류 수취</strong> — 사업자등록증·신분증·통장사본 → 토플파/VAN 생성 요청</li>
+        <li><strong>메뉴 복사</strong> — 신규 토플파는 자동 복사 불가 → 복사 요청</li>
+        <li><strong>고객 이관</strong> — 고객관리 사용 시 고객이 직접 이관 요청 (1~3영업일)</li>
+        <li><strong>기기 교체</strong> — 기존 결제건 환불 불가 안내 · 리퍼=양품화 완료품임을 강조</li>
+      </ol>
+      <div class="callout blue">현장 체크리스트 · 오늘부터 지킬 6가지 — 니즈파악에서 OS·VAN·환경 먼저 확정 / 신규는 '가오픈', 운영중은 '기존 기종·호환' / 기능은 단정 말고 "확인 후 안내" / 필수 4문항+공감+가치화 멘트 그대로 / 클로징은 '다음 시간 확정' / VOC·오안내는 즉시 응대·상급자 공유.</div>
+      <p style="font-size:13px;color:var(--slate)">출처: 노션 '신규 키오스크 상담 체크리스트' (CX 내부 가이드) — VAN 변경 케이스만 해당</p>
+    </div></section>
+
+    <!-- QUIZ -->
+    <section class="panel" id="quiz"><div class="card">
+      <span class="modtag">이해도 확인 · QUIZ</span>
+      <h2 class="mt">6문제로 점검하기</h2>
+      <p class="lead">각 문제를 먼저 생각해본 뒤 펼쳐서 정답을 확인하세요.</p>
+      <details class="q"><summary>Q1. 키오스크가 호환되는 OS는? <em>(버전까지)</em></summary><div class="ans">Windows 10 (Android·타이젠·Windows 7 불가)</div></details>
+      <details class="q"><summary>Q2. 대형 키오스크 지원 VAN을 3개 이상 말해보세요. <em>(KPN·스마트로는?)</em></summary><div class="ans">다우데이터·KOVAN·KIS·KS-NET (+NICE·SECTANINE) / KPN·스마트로 미지원 → 단말기 교체 필요</div></details>
+      <details class="q"><summary>Q3. 상담 전 진단 5가지 중 '핵심'은?</summary><div class="ans">환경·장비 (OS·VAN·기종·랜선/전원)</div></details>
+      <details class="q"><summary>Q4. 클로징 STEP의 진짜 목표는?</summary><div class="ans">다음 통화·방문 시간 '확정' (구매 확정 아님)</div></details>
+      <details class="q"><summary>Q5. 기능 여부가 확실치 않을 때 취할 태도는?</summary><div class="ans">단정 금지 — "확인 후 안내" (오안내가 가장 비싸다)</div></details>
+      <details class="q"><summary>Q6. 강성 VOC(기기불량+보상요구) 응대 원칙은?</summary><div class="ans">규정상 렌탈 제품 → 대체품 출고, 지연 없이 즉시 응대·상급자 공유</div></details>
+    </div></section>
+
+    <!-- ROLEPLAY -->
+    <section class="panel" id="rp"><div class="card">
+      <span class="modtag">실습 · ROLE PLAY (15분)</span>
+      <h2 class="mt">2인 1조 키오스크 상담 롤플레이</h2>
+      <p class="lead">'상담원 ↔ 고객' 역할을 정하고 5분씩 진행 → 고객 역은 카드 1장을 뽑는다 → 상담원은 4-STEP 순서대로 → 관찰자는 체크리스트로 피드백 후 역할 교대.</p>
+      <div class="rp">
+        <div class="rpcard" style="border-top-color:var(--mint)"><h4>A. 신규 카페 오픈</h4><p>오픈 임박, 랜선/전원 미확인, 가격 민감</p></div>
+        <div class="rpcard" style="border-top-color:var(--gold)"><h4>B. 운영중 · 안드로이드 키오스크</h4><p>기존 기기 호환 불가, 교체비용 민감</p></div>
+        <div class="rpcard" style="border-top-color:var(--blue)"><h4>C. 중고 키오스크 연동 문의</h4><p>타사/중고 연동 되냐고 압박</p></div>
+        <div class="rpcard" style="border-top-color:var(--coral)"><h4>D. 대형 키오스크 기능 확인</h4><p>"테이블 지정 되죠?" 오안내 유도 함정</p></div>
+      </div>
+      <div class="callout blue" style="margin-top:18px"><strong>평가 포인트:</strong> 4문항 진단 완료 / 호환·환경 확인 / 오안내 없이 "확인 후 안내" / 다음 시간 확정 여부</div>
+    </div></section>
+
+    <!-- HUB -->
+    <section class="panel" id="hub"><div class="card">
+      <span class="modtag">자료 다운로드 · 링크</span>
+      <h2 class="mt">교육 자료 허브</h2>
+      <p class="lead">발표용 슬라이드와 상시 참고용 노션 페이지를 한곳에 모았어요.</p>
+      <div class="hub">
+        <a class="res" href="assets/키오스크_고객상담_교육.pptx" download>
+          <div class="ic">📊</div><h4>교육 슬라이드 (PPTX)</h4><p>17장 발표용 덱 다운로드</p>
+        </a>
+        <a class="res" href="https://app.notion.com/p/39d2a7ea0c8881a7900bc47973b2bbe1" target="_blank" rel="noopener">
+          <div class="ic">📄</div><h4>노션 교육 페이지</h4><p>사내 노션 · 상시 참고·자습용 (워크스페이스 권한 필요)</p>
+        </a>
+        <a class="res" href="#" onclick="showPanel('m4');return false;">
+          <div class="ic">🎯</div><h4>4-STEP 상담 스크립트</h4><p>바로 쓰는 멘트 템플릿 보기</p>
+        </a>
+        <a class="res" href="#" onclick="showPanel('rp');return false;">
+          <div class="ic">🎭</div><h4>롤플레이 시나리오</h4><p>실습 카드 A~D</p>
+        </a>
+      </div>
+      <p style="margin-top:18px;font-size:13px;color:var(--slate)">출처: 노션 「대형키오스크 판매 프로세스」·「신규 키오스크 상담 체크리스트」·「욜로떡볶이 상담 녹취」·「Inside Sales 상담 스킬」 · 슬랙 #ishopcare_교육_insidesales · #ishopcare_민원공유</p>
+    </div></section>
+  </main>
+</div>
+</div>
+
+<footer>
+  아이샵케어 · 키오스크 고객 상담 교육 대시보드 · 노션 &amp; 슬랙 자료 기반<br>
+  “모르면 단정 말고 ‘확인 후 안내’ — 오안내 한 번이 가장 비싸다.”
+</footer>
+
+<script>
+  var nav = document.getElementById('nav');
+  function showPanel(id){
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('show', p.id===id)});
+    nav.querySelectorAll('button').forEach(function(b){b.classList.toggle('active', b.dataset.t===id)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  nav.addEventListener('click', function(e){
+    var btn = e.target.closest('button'); if(!btn) return;
+    showPanel(btn.dataset.t);
+  });
+</script>
+</body>
+</html>

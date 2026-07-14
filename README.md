@@ -1,41 +1,42 @@
-# Inside Sales 상담 스킬 — 교육 대시보드
+# 아이샵케어 교육 대시보드
 
-노션·슬랙 자료를 기반으로 만든 아이샵케어 Inside Sales 상담 스킬 교육 자료를 웹 대시보드로 정리한 정적 사이트입니다. 커리큘럼 8개 모듈, 이해도 퀴즈, 롤플레이 실습, 자료 다운로드·링크 허브를 담고 있습니다.
+노션·슬랙에 흩어진 사내 자료를 모아 만든 교육 과정을 한곳에 모은 정적 웹 대시보드입니다.
+홈(`index.html`)은 **교육 과정 카탈로그**이고, 각 교육은 개별 페이지로 존재합니다.
+새 교육 자료가 만들어질 때마다 카드 하나를 추가해 계속 쌓아갈 수 있습니다.
 
 ## 구성
 ```
 .
-├─ index.html                         # 대시보드 (단일 파일, 외부 의존성 없음)
+├─ index.html                          # 교육 과정 카탈로그 (홈)
+├─ inside-sales.html                   # Inside Sales 상담 스킬 (8모듈·퀴즈·롤플레이)
+├─ kiosk.html                          # 키오스크 고객 상담 — 신규 입사자 온보딩
 ├─ assets/
-│   └─ InsideSales_상담스킬_교육.pptx   # 다운로드용 슬라이드 덱
+│   ├─ InsideSales_상담스킬_교육.pptx    # 슬라이드 덱 (18장)
+│   └─ 키오스크_고객상담_교육.pptx        # 슬라이드 덱 (17장)
 └─ README.md
 ```
+각 페이지는 외부 의존성 없는 정적 단일 파일이며, 상단 스위처·사이드바 링크로 서로 오갑니다.
 
-## 로컬에서 미리 보기
-`index.html`을 브라우저로 바로 열면 됩니다. (별도 빌드·서버 불필요)
+## 로컬 미리보기
+아무 `.html` 파일을 브라우저로 바로 열면 됩니다. (빌드·서버 불필요)
 
-## GitHub → Vercel 배포 (5분)
+## 새 교육 과정 추가하기 (핵심 워크플로우)
+1. 기존 `kiosk.html`을 복사해 `<과정이름>.html`로 만들고 내용을 교체합니다.
+   (하이라이트 색은 `--accent`/스위처만 바꾸면 톤이 맞습니다.)
+2. 슬라이드 등 첨부는 `assets/`에 넣고 자료 허브에서 링크합니다.
+3. 새 페이지 상단 스위처와 사이드바 '다른 교육 과정' 링크를 채웁니다.
+4. **`index.html`(카탈로그)에 과정 카드 한 개를 추가**합니다. (`.grid` 안의 `<a class="course">` 블록 복제)
+5. 커밋 후 push → Vercel 자동 재배포.
 
-### 1) GitHub 레포 만들기 + 푸시
-프로젝트 폴더에서:
+## 배포 (GitHub → Vercel)
+이 저장소는 이미 Vercel에 연결돼 있어, `main`에 push하면 자동 재배포됩니다.
 ```bash
-git init
 git add .
-git commit -m "Inside Sales 교육 대시보드"
-git branch -M main
-# github.com에서 빈 레포(예: inside-sales-edu)를 먼저 만든 뒤:
-git remote add origin https://github.com/<본인계정>/inside-sales-edu.git
-git push -u origin main
+git commit -m "교육 과정 추가/수정"
+git push
 ```
-
-### 2) Vercel 연결
-1. https://vercel.com 에 GitHub 계정으로 로그인
-2. **Add New… → Project** → 방금 만든 레포를 **Import**
-3. Framework Preset은 **Other**(정적 사이트), Build/Output 설정은 비워둔 채로 **Deploy**
-4. 1분 내로 `https://inside-sales-edu.vercel.app` 형태의 공유 링크가 생성됩니다.
-
-이후 레포에 push하면 Vercel이 자동으로 재배포합니다.
+Vercel 설정은 정적 사이트(Framework Preset: Other, 빌드/출력 설정 비움)입니다.
 
 ## 참고
 - 노션 교육 페이지 링크는 **사내 워크스페이스 권한**이 있어야 열립니다. 외부 공유가 필요하면 노션에서 해당 페이지를 웹 게시(Publish)로 전환하세요.
-- 출처: 노션 「Inside Sales 성공률 높이기」, 「세일즈 프로세스」 · 슬랙 #ishopcare_교육_insidesales
+- 출처: 노션(Inside Sales 성공률 높이기 · 세일즈 프로세스 · 대형키오스크 판매 프로세스 · 신규 키오스크 상담 체크리스트 · 욜로떡볶이 상담 녹취) · 슬랙 #ishopcare_교육_insidesales · #ishopcare_민원공유
